@@ -1,0 +1,1 @@
+TOKENS = { "servicio-test", "testtoken"}
