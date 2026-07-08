@@ -1,17 +1,19 @@
 import requests
+import datetime
 
-class Mensaje:
-    pass
+URL_BASE = "http://localhost:5000/logs"
+# prototipo de mensaje
+mensaje = {
+        "timestamp": "test",
+        "service": "servicio-test",
+        "severity": "WARNING",
+        "message": "probando"
+        }
 
-class Servicio:
-    def __init__(self, token, nombre, mensajes : Mensaje):
-        self.token = token
-        self.nombre = nombre
-        self.mensaje = mensajes
+headers = {
+        "name": "servicio-test",
+        "token": "testtoken"
+        }
 
-    def enviar_log(self):
-        pass
-
-
-
-
+respuesta = requests.post(URL_BASE, json=mensaje, headers=headers)
+print(respuesta.status_code)
