@@ -13,28 +13,20 @@ def validar_token(token, nombre_servicio):
 
 respuesta = "asd"
 
-@app.route('/logs', methods=['GET', 'POST'])
-
+@app.route('/logs', methods=['GET'])
 def consulta():
-    if request.method == "GET":
-        return jsonify("lista de logs")
+    return jsonify("lista de logs")
 
-    elif request.method == "POST":
-        headers = request.headers
-        nombre = headers.get("name")
-        token = headers.get("token")
-        if (validar_token(token, nombre)):
-            return jsonify(respuesta)
-        else:
-            return jsonify("token invalido, anda palla bobo")
-
+@app.route('/logs', methods = ['POST'])
+def obtener_logs():
+    headers = request.headers
+    nombre = headers.get("name")
+    token = headers.get("token")
+    if (validar_token(token, nombre)):
+        return jsonify(respuesta)
     else:
-        return jsonify('''
-                       Para enviar un log, utilizar metodo POST
-                       Para ver los logs, utilizar metodo GET
-                       Para stats hacer un request GET en {URL_BASE}/stats
-                       ''')
-
+        # ver para enviar un codigo de respuesta distinto a 200
+        return jsonify("token invalido, anda palla bobo")
 
 
 if __name__ == '__main__':
