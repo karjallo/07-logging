@@ -28,6 +28,10 @@ def conectar_db():
     conn = sqlite3.connect('logs.db')
     # para poder pasar a formato json es necesaria esta config
     conn.row_factory = sqlite3.Row
+    # activamos WAL write ahead logging, pudiendo asi realizar consultas
+    # mientras se sigue escribiendo la base de datos (no concurrencia de
+    # escritura, solo escritura-lectura)
+    conn.execute("PRAGMA journal_mode=WAL")
     return conn
 
 def inicializar_db():
