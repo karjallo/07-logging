@@ -2,6 +2,7 @@ import random
 import datetime
 import requests
 import time
+import sys
 
 # Servicio que solo envia logs con severidad INFO, de las apuestas realizadas
 # por los clientes
@@ -65,8 +66,9 @@ def generar_log_apuesta():
 
     return lista_apuestas
 
-def enviar_log():
-    while True:
+def enviar_log(cantidad):
+    i = 0
+    while i < cantidad:
         log = generar_log_apuesta()
         # en un 90% de las veces envia con token correcto
         es_token_correcto = random.random() > 0.1
@@ -78,12 +80,23 @@ def enviar_log():
         respuesta = requests.post(URL_BASE, headers=header, json=log)
         if respuesta.status_code not in [200, 201]:
             print(f"Error {respuesta.status_code}: {respuesta.text}")
+        else:
+            print("LOG enviado")
 
+        i += 1
         # hacemos que el proceso espere aleatoriamente de 0,1 a 1 segundo con
         # intervalo 0,1
-        time.sleep(random.randint(1, 10)/ 10)
+        # time.sleep(random.randint(1, 10)/ 10)
+
+def iniciar():
+    cantidad = 500
+    if len(sys.argv) > 2:
+        try:
+            cantidad = int(sys.argv[1])
+        except:
+            cantidad = 500
+
+    enviar_log(cantidad)
 
 if __name__ == "__main__":
-    enviar_log()
-
-
+    iniciar()
