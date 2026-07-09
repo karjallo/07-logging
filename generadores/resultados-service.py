@@ -12,16 +12,17 @@ URL_BASE = "http://localhost:5000/logs"
 
 def generar_log_resultados():
     cliente_id = random.randint(1000, 9999)
-    gano = random.random() > 0.55  # el casino siempre tiene ventaja
+    # la casa siempre gana 55%
+    gano = random.random() > 0.55
     monto = random.choice([100, 200, 500, 1000, 2000])
 
     if gano:
         ganancia = int(monto * random.choice([1.5, 2, 3, 5]))
         severity = "INFO"
-        message = f"Cliente ID:{cliente_id} ganó ${ganancia} en su apuesta"
+        message = f"Cliente ID:{cliente_id} gano ${ganancia} en su apuesta"
     else:
         severity = "INFO"
-        message = f"Cliente ID:{cliente_id} perdió ${monto} en su apuesta"
+        message = f"Cliente ID:{cliente_id} perdio ${monto} en su apuesta"
 
     return {
         "timestamp": datetime.datetime.now().isoformat(),

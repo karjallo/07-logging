@@ -11,15 +11,15 @@ TOKEN_VALIDO = "apuestas-12345"
 URL_BASE = "http://localhost:5000/logs"
 # Lista de paises a elegir de forma random
 PAISES_MUNDIAL = [
-    "Argelia", "Argentina", "Australia", "Austria", "Bélgica",
-    "Bosnia y Herzegovina", "Brasil", "Canadá", "Cabo Verde",
-    "Colombia", "Croacia", "Curazao", "Chequia", "República Democrática del Congo",
+    "Argelia", "Argentina", "Australia", "Austria", "Belgica",
+    "Bosnia y Herzegovina", "Brasil", "Canada", "Cabo Verde",
+    "Colombia", "Croacia", "Curazao", "Chequia", "Republica Democratica del Congo",
     "Ecuador", "Egipto", "Inglaterra", "Francia", "Alemania",
-    "Ghana", "Haití", "Iran", "Irak", "Costa de Marfil", "Japón",
-    "Jordania", "México", "Marruecos", "Países Bajos", "Nueva Zelanda", "Noruega",
-    "Panamá", "Paraguay", "Portugal", "Catar", "Arabia Saudita", "Escocia",
-    "Senegal", "Sudáfrica", "Corea del Sur", "España", "Suecia", "Suiza",
-    "Túnez", "Turquía", "Estados Unidos", "Uruguay", "Uzbekistán",
+    "Ghana", "Haiti", "Iran", "Irak", "Costa de Marfil", "Japon",
+    "Jordania", "Mexico", "Marruecos", "Paises Bajos", "Nueva Zelanda", "Noruega",
+    "Panama", "Paraguay", "Portugal", "Catar", "Arabia Saudita", "Escocia",
+    "Senegal", "Sudafrica", "Corea del Sur", "Espana", "Suecia", "Suiza",
+    "Tunez", "Turquia", "Estados Unidos", "Uruguay", "Uzbekistan",
 ]
 
 def generar_partido_random():
@@ -44,14 +44,14 @@ def generar_log_apuesta():
 
         # formatear de acuerdo a cada tipo de apuesta
         if tipo_apuesta == "resultado_exacto":
-            mensaje = (f"Cliente ID:{cliente_id} apostó ${monto} a un resultado "
+            mensaje = (f"Cliente ID:{cliente_id} aposto ${monto} a un resultado "
                        f"{goles_local}-{goles_visitante} en {local} vs {visitante}")
         elif tipo_apuesta == "ganador":
             ganador_apostado = random.choice([local, visitante])
-            mensaje = (f"Cliente ID:{cliente_id} apostó ${monto} a que gana {ganador_apostado} "
+            mensaje = (f"Cliente ID:{cliente_id} aposto ${monto} a que gana {ganador_apostado} "
                        f"en {local} vs {visitante}")
         else:
-            mensaje = (f"Cliente ID:{cliente_id} apostó ${monto} a un empate "
+            mensaje = (f"Cliente ID:{cliente_id} aposto ${monto} a un empate "
                        f"en {local} vs {visitante}")
 
         apuesta = {

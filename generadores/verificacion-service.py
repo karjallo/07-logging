@@ -29,7 +29,7 @@ def generar_log_verificacion():
         message = f"CI del cliente ID:{cliente_id} se encuentra vencido"
     else:
         severity = "ERROR"
-        message = f"Datos incompletos en la verificación del cliente ID:{cliente_id}"
+        message = f"Datos incompletos en la verificacion del cliente ID:{cliente_id}"
 
     return {
         "timestamp": datetime.datetime.now().isoformat(),

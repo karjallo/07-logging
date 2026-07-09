@@ -17,8 +17,8 @@ def generar_log_billetera():
 
     if tipo == "carga":
         mensajes_ok = [
-            f"Cliente ID:{cliente_id} cargó ${monto} a su cuenta",
-            f"Depósito de ${monto} confirmado para cliente ID:{cliente_id}",
+            f"Cliente ID:{cliente_id} cargo ${monto} a su cuenta",
+            f"Deposito de ${monto} confirmado para cliente ID:{cliente_id}",
         ]
         severity = "INFO"
         message = random.choice(mensajes_ok)
@@ -26,7 +26,7 @@ def generar_log_billetera():
         exito = random.random() > 0.25  # 25% de chance de fallar
         if exito:
             severity = "INFO"
-            message = f"Cliente ID:{cliente_id} retiró ${monto} de su cuenta"
+            message = f"Cliente ID:{cliente_id} retiro ${monto} de su cuenta"
         else:
             severity = "ERROR"
             message = f"Retiro fallido: cliente ID:{cliente_id} no tiene saldo suficiente para retirar ${monto}"
